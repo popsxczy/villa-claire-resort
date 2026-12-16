@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Villa Claire Private Resort | San Pedro, Laguna</title>
+  <!-- Bootstrap 5.3 CSS & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    html, body {
+      overflow-x: hidden;
+      max-width: 100%;
+    }
+    body {
+      font-family: "Plus Jakarta Sans", sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      scroll-behavior: smooth;
+      padding-bottom: 4.5rem;
+    }
+    section[id] {
+      scroll-margin-top: 84px;
+    }
+    .text-teal { color: #0f766e !important; }
+    .btn-teal {
+      background-color: #0f766e;
+      border-color: #0f766e;
+      color: #fff;
+      font-weight: 700;
+    }
+    .btn-teal:hover {
+      background-color: #115e59;
+      border-color: #115e59;
+      color: #fff;
+    }
+    .btn-outline-teal {
+      border: 2px solid #0f766e;
+      color: #0f766e;
+      font-weight: 700;
+    }
+    .btn-outline-teal:hover {
+      background-color: #0f766e;
+      color: #fff;
+    }
+    .hero-section {
+      background: linear-gradient(135deg, rgba(6, 78, 59, 0.88), rgba(15, 118, 110, 0.84)),
+                  url('https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+      color: #fff;
+      padding: 4.5rem 0 4rem;
+    }
+    .amenity-img {
+      height: 205px;
+      object-fit: cover;
+    }
+
+    /* Responsive Calendar Grid (Strictly fits 320px+ phones with zero overflow) */
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, minmax(0, 1fr));
+      gap: 4px;
+      width: 100%;
+    }
+    .cal-day {
+      min-width: 0;
+      height: 54px;
+      border-radius: 9px;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 1px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #f0fdf4;
+      color: #166534;
+      transition: transform 0.15s ease;
+      overflow: hidden;
+      text-align: center;
+    }
+    .cal-day:hover:not(.empty):not(.past):not(.status-full) {
+      transform: scale(1.04);
+    }
+    .cal-day.empty { background: transparent; border: none; cursor: default; }
+    .cal-day.past { background: #f1f5f9; color: #94a3b8; cursor: not-allowed; }
+    .cal-day.status-day { background: #fef3c7; border-color: #f59e0b; color: #92400e; }
+    .cal-day.status-night { background: #e0e7ff; border-color: #6366f1; color: #3730a3; }
+    .cal-day.status-full { background: #fee2e2; border-color: #ef4444; color: #991b1b; cursor: not-allowed; }
+    .cal-day.selected { outline: 2.5px solid #0f766e; outline-offset: -2px; }
+    .cal-day small {
+      font-size: 0.58rem;
+      font-weight: 600;
+      line-height: 1.05;
+      white-space: nowrap;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    @media (max-width: 480px) {
+      .calendar-grid { gap: 3px; }
+      .cal-day { height: 46px; font-size: 0.78rem; border-radius: 7px; }
+      .cal-day small { font-size: 0.52rem; }
+    }
+
+    /* Mobile Bottom Sticky Call & Messenger Bar (Clear of screen edges & Netlify badge) */
+    .mobile-bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 1045;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid #cbd5e1;
+      padding: 0.5rem 0.75rem;
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.08);
+    }
+
+    /* Desktop Floating Action Buttons */
+    .desktop-fab-group {
+      position: fixed;
+      bottom: 3.5rem;
+      right: 1.25rem;
+      z-index: 1045;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .fab-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-size: 1.35rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      text-decoration: none;
+      transition: transform 0.2s ease;
+    }
+    .fab-btn:hover { transform: scale(1.08); color: #fff; }
+  </style>
+</head>
+<body>
+
+  <!-- Sticky Bootstrap Navbar -->
+  <nav class="navbar navbar-expand-lg bg-white border-bottom sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+        <span class="fs-3">🌴</span>
+        <div>
+          <div class="fw-bolder text-teal lh-1" id="nav-resort-name">Villa Claire</div>
+          <small class="text-muted" style="font-size: 0.75rem;" id="nav-resort-loc">San Pedro, Laguna</small>
+        </div>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3 my-2 my-lg-0 fw-semibold">
+          <li class="nav-item"><a class="nav-link" href="#amenities">Amenities</a></li>
+          <li class="nav-item"><a class="nav-link" href="#rates">Rates</a></li>
+          <li class="nav-item"><a class="nav-link" href="#booking">Availability & Book</a></li>
+          <li class="nav-item"><a class="nav-link" href="#reviews">Reviews</a></li>
+          <li class="nav-item">
+            <a class="nav-link px-3 py-1 rounded-pill bg-success-subtle text-teal d-inline-block" href="feedback.html">Guest Feedback</a>
+          </li>
+        </ul>
+        <div class="d-flex flex-wrap gap-2 ms-lg-3 mt-2 mt-lg-0">
+          <a href="tel:09777358085" id="nav-call-btn" class="btn btn-outline-teal btn-sm">
+            <i class="bi bi-telephone-fill me-1"></i>Call 0977 735 8085
+          </a>
+          <a href="#booking" class="btn btn-teal btn-sm">Reserve Now</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <header class="hero-section">
+    <div class="container">
+      <div class="col-lg-8">
+        <span class="badge rounded-pill bg-white bg-opacity-25 border border-light px-3 py-2 mb-3 text-wrap text-start">
+          100% Exclusive Private Resort • San Pedro, Laguna
+        </span>
+        <h1 class="display-5 fw-bolder mb-3">
+          Celebrate, Unwind & Splash at <span class="text-warning">Villa Claire</span>
+        </h1>
+        <p class="lead opacity-90 mb-4 fs-6 fs-md-5">
+          Experience complete privacy with your family and barkada. Featuring an illuminated pool with water blasters,
+          jacuzzi, private karaoke room, 3 air-conditioned bedrooms, and spacious celebration hall.
+        </p>
+        <div class="d-flex flex-wrap gap-2 mb-4">
+          <a href="#booking" class="btn btn-teal btn-lg px-4">
+            <i class="bi bi-calendar-check me-2"></i>Check Calendar & Book
+          </a>
+          <a href="tel:09777358085" id="hero-call-btn" class="btn btn-warning btn-lg fw-bold px-4">
+            <i class="bi bi-telephone-outbound-fill me-2"></i>Call Resort
+          </a>
+          <a href="https://www.facebook.com/popsxczy/" id="hero-fb-btn" target="_blank" rel="noopener" class="btn btn-outline-light btn-lg px-4">
+            <i class="bi bi-messenger me-2"></i>Message on Messenger
+          </a>
+        </div>
+        <div class="d-inline-flex align-items-center gap-2 bg-dark bg-opacity-50 px-3 py-2 rounded-pill small">
+          <span class="badge rounded-circle bg-success p-1"> </span>
+          <span id="sync-status-text">Initializing live schedule...</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Amenities Showcase -->
+  <section id="amenities" class="py-5">
+    <div class="container py-2">
+      <div class="text-center mx-auto mb-4 mb-md-5" style="max-width: 650px;">
+        <span class="text-uppercase fw-bold text-teal small">Exclusive Facilities</span>
+        <h2 class="fw-bolder mt-1">Everything You Need for an Unforgettable Stay</h2>
+        <p class="text-muted">Designed for family reunions, birthdays, team outings, and weekend staycations.</p>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1595576508898-0ad5c879a061?auto=format&fit=crop&w=800&q=80" class="card-img-top amenity-img" alt="3 Air-Conditioned Bedrooms" />
+              <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3">Overnight Ready</span>
+            </div>
+            <div class="card-body p-4">
+              <h5 class="fw-bold">3 Air-Conditioned Bedrooms</h5>
+              <p class="card-text text-muted small mb-0">Each bedroom is fully air-conditioned and furnished with <strong>2 double-deck beds</strong> and <strong>1 private CR (comfort room)</strong> for maximum group comfort.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1572331165267-854da2b10ccc?auto=format&fit=crop&w=800&q=80" class="card-img-top amenity-img" alt="Main Swimming Pool" />
+              <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3">5m × 7m Pool</span>
+            </div>
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Main Swimming Pool</h5>
+              <p class="card-text text-muted small mb-0">Spacious <strong>5m wide × 7m long</strong> pool with <strong>4ft to 5ft depth</strong>, equipped with vibrant underwater LED lights and relaxing side water blasters.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80" class="card-img-top amenity-img" alt="Jacuzzi and Baby Pool" />
+              <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3">Kid-Friendly</span>
+            </div>
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Jacuzzi & Baby Pool</h5>
+              <p class="card-text text-muted small mb-0">Unwind in the connected/adjacent <strong>jacuzzi</strong> while kids splash safely in the dedicated <strong>5ft × 5ft baby pool (3ft deep)</strong>.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=800&q=80" class="card-img-top amenity-img" alt="Reception and Celebration Hall" />
+              <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3">Events & Dining</span>
+            </div>
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Reception & Celebration Hall</h5>
+              <p class="card-text text-muted small mb-0">Breezy open dining and event area located right outside the rooms—ideal for catering setups, birthday programs, and group meals.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=800&q=80" class="card-img-top amenity-img" alt="Outdoor Kitchen and Extra CRs" />
+              <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3">Full Prep Area</span>
+            </div>
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Outdoor Kitchen & Extra CRs</h5>
+              <p class="card-text text-muted small mb-0">Dedicated <strong>outdoor kitchen</strong> for effortless food prep, complemented by <strong>2 extra common CRs</strong> outside for poolside guests.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+            <div class="position-relative">
+              <img src="https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?auto=format&fit=crop&w=800&q=80" class="card-img-top amenity-img" alt="Entertainment and Sports" />
+              <span class="badge bg-dark bg-opacity-75 position-absolute bottom-0 start-0 m-3">All-In Fun</span>
+            </div>
+            <div class="card-body p-4">
+              <h5 class="fw-bold">Entertainment & Sports</h5>
+              <p class="card-text text-muted small mb-0">Sing all night in the <strong>private karaoke room</strong>, play at the <strong>billiards area</strong> or <strong>1-ring basketball court</strong>, fire up the <strong>grill/BBQ area</strong>, and enjoy <strong>free Wi-Fi</strong>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Shift Rates Section -->
+  <section id="rates" class="py-5 bg-light border-top border-bottom">
+    <div class="container py-2">
+      <div class="text-center mx-auto mb-4 mb-md-5" style="max-width: 650px;">
+        <span class="text-uppercase fw-bold text-teal small">Transparent Pricing</span>
+        <h2 class="fw-bolder mt-1">Shift Schedules & Exclusive Rates</h2>
+        <p class="text-muted">Reserve with just a <strong id="dp-percent-label">50%</strong> downpayment online or opt for full payment.</p>
+      </div>
+      <div class="row g-4" id="rates-cards-container"></div>
+    </div>
+  </section>
+
+  <!-- Live Availability Calendar & Booking Form -->
+  <section id="booking" class="py-5">
+    <div class="container py-2">
+      <div class="text-center mx-auto mb-4 mb-md-5" style="max-width: 650px;">
+        <span class="text-uppercase fw-bold text-teal small">Real-Time Schedule</span>
+        <h2 class="fw-bolder mt-1">Check Availability & Reserve Your Date</h2>
+        <p class="text-muted">Select a date on the live calendar to see available shifts and lock in your reservation.</p>
+      </div>
+
+      <div class="row g-4 align-items-start">
+        <!-- Left: Interactive Calendar -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-3 p-sm-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="prev-month-btn" aria-label="Previous Month">‹</button>
+              <h5 class="fw-bold mb-0 fs-6 fs-sm-5" id="calendar-month-year">Month Year</h5>
+              <button type="button" class="btn btn-outline-secondary btn-sm px-3" id="next-month-btn" aria-label="Next Month">›</button>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 gap-sm-3 small text-muted mb-3">
+              <span><span class="badge bg-success-subtle text-success border border-success">■</span> Available</span>
+              <span><span class="badge bg-warning-subtle text-warning border border-warning">■</span> Day Booked</span>
+              <span><span class="badge bg-primary-subtle text-primary border border-primary">■</span> Night Booked</span>
+              <span><span class="badge bg-danger-subtle text-danger border border-danger">■</span> Fully Booked</span>
+            </div>
+
+            <div class="calendar-grid text-center fw-bold small text-muted mb-2">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="calendar-grid" id="calendar-days-grid"></div>
+            <div class="mt-3 pt-2 border-top small text-muted">
+              * Click any available date to auto-fill the reservation form.
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Guest Self-Service Booking Form -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 p-3 p-sm-4">
+            <h5 class="fw-bold mb-3">Guest Reservation Details</h5>
+            <form id="booking-form">
+              <div class="mb-3">
+                <label for="guest-name" class="form-label fw-bold small">Full Name *</label>
+                <input type="text" class="form-control" id="guest-name" placeholder="e.g., Juan Dela Cruz" required />
+              </div>
+
+              <div class="mb-3">
+                <label for="guest-phone" class="form-label fw-bold small">Mobile / Viber Number *</label>
+                <input type="tel" class="form-control" id="guest-phone" placeholder="e.g., 0977 735 8085" required />
+              </div>
+
+              <div class="row g-2 mb-2">
+                <div class="col-sm-6">
+                  <label for="booking-date" class="form-label fw-bold small">Check-in Date *</label>
+                  <input type="date" class="form-control" id="booking-date" required />
+                </div>
+                <div class="col-sm-6">
+                  <label for="shift-select" class="form-label fw-bold small">Select Shift *</label>
+                  <select class="form-select" id="shift-select" required></select>
+                </div>
+              </div>
+              <div id="shift-availability-hint" class="small fw-semibold text-teal mb-3">Select a date to verify open shifts.</div>
+
+              <div class="row g-2 mb-3">
+                <div class="col-sm-6">
+                  <label for="payment-method" class="form-label fw-bold small">Payment Method *</label>
+                  <select class="form-select" id="payment-method" required>
+                    <option value="Online">Online (GCash / Maya / Bank)</option>
+                    <option value="Onsite">Onsite (Cash at Resort)</option>
+                  </select>
+                </div>
+                <div class="col-sm-6">
+                  <label for="payment-type" class="form-label fw-bold small">Payment Option *</label>
+                  <select class="form-select" id="payment-type" required>
+                    <option value="50% DP" id="opt-dp">50% Downpayment</option>
+                    <option value="100% Full">100% Full Payment</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="bg-light border rounded-3 p-3 mb-3">
+                <div class="d-flex justify-content-between small mb-1">
+                  <span>Selected Shift Rate:</span>
+                  <strong id="calc-total">₱0</strong>
+                </div>
+                <div class="d-flex justify-content-between fw-bold text-teal border-top pt-2 mb-1">
+                  <span id="calc-due-label">Amount Due Now (50% DP):</span>
+                  <span id="calc-due-now">₱0</span>
+                </div>
+                <div class="d-flex justify-content-between small text-muted">
+                  <span>Balance Due Upon Check-in:</span>
+                  <span id="calc-balance">₱0</span>
+                </div>
+              </div>
+
+              <button type="submit" class="btn btn-teal btn-lg w-100" id="proceed-btn">
+                Proceed to Payment
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Guest Reviews Section -->
+  <section id="reviews" class="py-5 bg-light border-top">
+    <div class="container py-2">
+      <div class="text-center mx-auto mb-4 mb-md-5" style="max-width: 650px;">
+        <span class="text-uppercase fw-bold text-teal small">Guest Experiences</span>
+        <h2 class="fw-bolder mt-1">Recent Guest Reviews</h2>
+        <p class="text-muted">Verified feedback from guests who scanned our resort QR & NFC cards.</p>
+      </div>
+      <div class="row g-4" id="reviews-container"></div>
+      <div class="text-center mt-4">
+        <a href="feedback.html" class="btn btn-outline-teal">Leave a Resort Review →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-4">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-3">
+      <div>
+        <h5 class="fw-bold mb-1">Villa Claire Private Resort</h5>
+        <p class="small text-secondary mb-0">San Pedro, Laguna, Philippines</p>
+      </div>
+      <div class="d-flex flex-wrap gap-2 align-items-center">
+        <a href="tel:09777358085" id="footer-call-link" class="btn btn-warning btn-sm fw-bold">
+          <i class="bi bi-telephone-fill me-1"></i>Call 0977 735 8085
+        </a>
+        <a href="https://www.facebook.com/popsxczy/" id="footer-messenger-link" target="_blank" rel="noopener" class="btn btn-primary btn-sm fw-bold">
+          <i class="bi bi-messenger me-1"></i>Message Us on Facebook
+        </a>
+        <a href="https://www.facebook.com/villaClareResort000" id="footer-official-page" target="_blank" rel="noopener" class="btn btn-outline-light btn-sm">
+          Official Resort Page
+        </a>
+        <a href="feedback.html" class="text-info text-decoration-none small fw-semibold ms-1">QR/NFC Feedback</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Mobile Bottom Sticky Bar (Visible on Phones & Tablets < 992px — Zero Zoom Needed) -->
+  <div class="mobile-bottom-bar d-lg-none">
+    <div class="container-fluid px-0">
+      <div class="row g-2">
+        <div class="col-5">
+          <a href="tel:09777358085" id="mobile-call-btn" class="btn btn-success w-100 fw-bold btn-sm py-2">
+            <i class="bi bi-telephone-fill me-1"></i>Call Now
+          </a>
+        </div>
+        <div class="col-7">
+          <a href="https://www.facebook.com/popsxczy/" id="mobile-fb-btn" target="_blank" rel="noopener" class="btn btn-primary w-100 fw-bold btn-sm py-2">
+            <i class="bi bi-messenger me-1"></i>Message on FB
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Desktop Floating Buttons (Visible on Large Screens >= 992px) -->
+  <div class="desktop-fab-group d-none d-lg-flex">
+    <a href="tel:09777358085" id="fab-call-btn" class="fab-btn bg-success" title="Call 0977 735 8085">
+      <i class="bi bi-telephone-fill"></i>
+    </a>
+    <a href="https://www.facebook.com/popsxczy/" id="fab-fb-btn" target="_blank" rel="noopener" class="fab-btn bg-primary" title="Message on Facebook">
+      <i class="bi bi-messenger"></i>
+    </a>
+  </div>
+
+  <!-- Interactive Payment & Confirmation Bootstrap Modal -->
+  <div class="modal fade" id="paymentModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <div>
+            <span class="text-uppercase fw-bold text-teal small">Secure Reservation Checkout</span>
+            <h5 class="modal-title fw-bold">Complete Your Reservation</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+
+        <div class="modal-body">
+          <!-- Step 1: Checkout -->
+          <div id="modal-step-checkout">
+            <div class="bg-light border rounded-3 p-3 d-flex justify-content-between align-items-center gap-2 mb-3">
+              <div>
+                <strong id="modal-guest-name" class="d-block">Guest Name</strong>
+                <small class="text-muted" id="modal-booking-details">Date • Shift</small>
+              </div>
+              <div class="text-end">
+                <small class="d-block text-muted">Total: <span id="modal-total-rate">₱0</span></small>
+                <span class="badge bg-success-subtle text-teal fs-6 my-1">Due Now: <strong id="modal-due-now">₱0</strong></span>
+                <small class="d-block text-muted">Balance Onsite: <span id="modal-balance-due">₱0</span></small>
+              </div>
+            </div>
+
+            <div id="online-channels-wrapper">
+              <label class="form-label fw-bold small">Select Payment Channel:</label>
+              <div class="row g-2 mb-3" id="channel-tabs"></div>
+
+              <div class="border rounded-3 p-3" id="channel-panel">
+                <div class="d-flex justify-content-between align-items-center mb-1">
+                  <strong id="channel-title">GCash</strong>
+                  <span class="badge bg-success-subtle text-success">Instant Verification</span>
+                </div>
+                <p id="channel-instructions" class="small text-muted mb-3"></p>
+
+                <div class="bg-white rounded-3 p-2 border d-flex flex-column flex-sm-row align-items-center gap-3 mb-3 text-center text-sm-start">
+                  <div class="text-center px-2" id="mock-qr-box">
+                    <svg viewBox="0 0 100 100" width="84" height="84">
+                      <rect width="100" height="100" fill="#ffffff" rx="8"/>
+                      <path d="M10,10 h25 v25 h-25 z M15,15 v15 h15 v-15 z M20,20 h5 v5 h-5 z M65,10 h25 v25 h-25 z M70,15 v15 h15 v-15 z M75,20 h5 v5 h-5 z M10,65 h25 v25 h-25 z M15,70 v15 h15 v-15 z M20,75 h5 v5 h-5 z M45,15 h10 v10 h-10 z M45,35 h10 v20 h-10 z M15,45 h20 v10 h-20 z M65,45 h25 v10 h-25 z M45,65 h15 v25 h-15 z M70,65 h20 v10 h-20 z M70,80 h20 v10 h-20 z" fill="currentColor"/>
+                    </svg>
+                    <small class="d-block fw-bold" style="font-size: 0.7rem;">Scan QR</small>
+                  </div>
+                  <div>
+                    <small class="text-muted d-block">Account Name</small>
+                    <strong id="channel-acc-name" class="d-block mb-1">Villa Claire Resort</strong>
+                    <small class="text-muted d-block">Account / Mobile Number</small>
+                    <div class="d-flex align-items-center justify-content-center justify-content-sm-start gap-2">
+                      <strong id="channel-acc-num">0977 735 8085</strong>
+                      <button type="button" class="btn btn-outline-secondary btn-sm py-0 px-2" id="copy-acc-btn">Copy</button>
+                    </div>
+                  </div>
+                </div>
+
+                <button type="button" class="btn btn-outline-primary w-100 mb-2" id="open-app-sim-btn">
+                  ↗ Open GCash App
+                </button>
+                <div id="redirect-feedback" class="alert alert-success py-2 small d-none">
+                  ✓ App launch simulated! Complete transfer and enter your Reference No. below.
+                </div>
+
+                <div class="mb-3">
+                  <label for="payment-ref-input" class="form-label fw-bold small">Reference / Transaction Number *</label>
+                  <input type="text" class="form-control" id="payment-ref-input" placeholder="Enter Ref No. (e.g., 9012345678901)" />
+                </div>
+
+                <div class="d-grid gap-2">
+                  <button type="button" class="btn btn-teal" id="confirm-payment-btn">
+                    Confirm & Submit Reservation
+                  </button>
+                  <button type="button" class="btn btn-warning fw-bold" id="simulate-payment-btn">
+                    ⚡ Simulate Successful Payment (Quick Demo)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Onsite Reservation -->
+            <div id="onsite-checkout-wrapper" class="d-none">
+              <div class="alert alert-info">
+                <strong>Onsite Payment Selected</strong>
+                <p class="small mb-0 mt-1">Your date will be provisionally reserved. Please settle the required amount upon arrival at Villa Claire, San Pedro, Laguna.</p>
+              </div>
+              <button type="button" class="btn btn-teal btn-lg w-100" id="confirm-onsite-btn">
+                Confirm Onsite Reservation
+              </button>
+            </div>
+          </div>
+
+          <!-- Step 2: Success & Messenger Alert -->
+          <div id="modal-step-success" class="d-none text-center">
+            <div class="bg-success-subtle text-success rounded-circle d-inline-flex align-items-center justify-content-center mb-2" style="width: 56px; height: 56px; font-size: 1.75rem;">
+              ✓
+            </div>
+            <h4 class="fw-bold">Reservation Confirmed!</h4>
+            <p class="text-muted">Booking ID: <strong id="conf-booking-id">VC-0000</strong></p>
+
+            <div class="bg-primary-subtle border border-primary-subtle rounded-3 p-3 text-start mb-3">
+              <div class="d-flex justify-content-between small fw-bold text-primary mb-2">
+                <span>💬 Owner & Caretaker Messenger Alert</span>
+                <span>Payload Ready</span>
+              </div>
+              <pre id="messenger-payload-text" class="bg-white border rounded p-2 small mb-2" style="white-space: pre-wrap;"></pre>
+              <a href="#" id="send-messenger-btn" target="_blank" rel="noopener" class="btn btn-primary w-100 fw-bold">
+                <i class="bi bi-messenger me-1"></i>Send Reservation via Messenger
+              </a>
+            </div>
+
+            <button type="button" class="btn btn-outline-secondary w-100" data-bs-dismiss="modal">
+              Back to Resort Calendar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap Toast for Automated Messenger Alert -->
+  <div class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1060;">
+    <div id="messengerToast" class="toast text-bg-dark border-0" role="alert">
+      <div class="d-flex">
+        <div class="toast-body">
+          <strong>💬 Owner & Caretaker Notified!</strong>
+          <div id="toast-message" class="small">Messenger alert dispatched.</div>
+        </div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5.3 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="config.js"></script>
+  <script>
+    const STORAGE_KEYS = {
+      BOOKINGS: "villa_claire_bookings_v1",
+      FEEDBACK: "villa_claire_feedback_v1"
+    };
+
+    let state = {
+      bookings: [],
+      feedback: [],
+      currentMonth: new Date().getMonth(),
+      currentYear: new Date().getFullYear(),
+      selectedDate: "",
+      selectedChannel: "gcash",
+      pendingBooking: null
+    };
+
+    let bsPaymentModal = null;
+    const formatPHP = (amount) => "₱" + Number(amount || 0).toLocaleString("en-PH");
+
+    function applyConfigLinks() {
+      const cleanPhone = (RESORT_CONFIG.contactPhone || "09777358085").replace(/[^+\d]/g, "");
+      const telHref = `tel:${cleanPhone}`;
+      ["nav-call-btn", "hero-call-btn", "footer-call-link", "mobile-call-btn", "fab-call-btn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = telHref;
+      });
+
+      const messengerDirect = `https://m.me/${RESORT_CONFIG.messengerPageUsername}`;
+      ["hero-fb-btn", "footer-messenger-link", "mobile-fb-btn", "fab-fb-btn"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) el.href = messengerDirect;
+      });
+
+      const officialLink = document.getElementById("footer-official-page");
+      if (officialLink && RESORT_CONFIG.officialResortPageUrl) {
+        officialLink.href = RESORT_CONFIG.officialResortPageUrl;
+      }
+    }
+
+    function seedInitialData() {
+      if (!localStorage.getItem(STORAGE_KEYS.BOOKINGS)) {
+        const today = new Date();
+        const d1 = new Date(today.getFullYear(), today.getMonth(), Math.min(today.getDate() + 3, 27)).toISOString().split("T")[0];
+        const d2 = new Date(today.getFullYear(), today.getMonth(), Math.min(today.getDate() + 6, 28)).toISOString().split("T")[0];
+        localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify([
+          {
+            bookingId: "VC-1001", date: d1, shift: "day", guestName: "Angela Mendoza",
+            contactNumber: "0917 888 1122", totalAmount: RESORT_CONFIG.shifts.day.rate,
+            amountPaid: RESORT_CONFIG.shifts.day.rate * RESORT_CONFIG.downpaymentPercentage,
+            balanceDue: RESORT_CONFIG.shifts.day.rate * (1 - RESORT_CONFIG.downpaymentPercentage),
+            paymentChannel: "GCash", status: "50% DP"
+          },
+          {
+            bookingId: "VC-1002", date: d2, shift: "overnight22", guestName: "Marco Reyes",
+            contactNumber: "0918 444 9900", totalAmount: RESORT_CONFIG.shifts.overnight22.rate,
+            amountPaid: RESORT_CONFIG.shifts.overnight22.rate, balanceDue: 0,
+            paymentChannel: "BDO", status: "Paid"
+          }
+        ]));
+      }
+      if (!localStorage.getItem(STORAGE_KEYS.FEEDBACK)) {
+        localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify([
+          { date: "2026-12-10", name: "Camille Bautista", overall: 5, comments: "Super clean rooms and pool! The water blasters and karaoke room kept everyone entertained all night." },
+          { date: "2026-12-14", name: "Jomar Villanueva", overall: 5, comments: "Very accommodating caretaker and spacious celebration hall for our family reunion in San Pedro." }
+        ]));
+      }
+    }
+
+    async function syncDatabase() {
+      seedInitialData();
+      state.bookings = JSON.parse(localStorage.getItem(STORAGE_KEYS.BOOKINGS) || "[]");
+      state.feedback = JSON.parse(localStorage.getItem(STORAGE_KEYS.FEEDBACK) || "[]");
+      const statusText = document.getElementById("sync-status-text");
+
+      if (!RESORT_CONFIG.googleScriptUrl) {
+        statusText.textContent = "Live Demo Database Active (Browser Storage • Ready for Google Sheets)";
+        return;
+      }
+
+      try {
+        statusText.textContent = "Syncing live schedule with Google Sheets...";
+        const res = await fetch(`${RESORT_CONFIG.googleScriptUrl}?action=getAll`);
+        const data = await res.json();
+        if (data.status === "success") {
+          state.bookings = data.bookings || [];
+          state.feedback = data.feedback || [];
+          localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(state.bookings));
+          localStorage.setItem(STORAGE_KEYS.FEEDBACK, JSON.stringify(state.feedback));
+          statusText.textContent = "Synced Live with Villa Claire Google Sheets";
+        }
+      } catch (err) {
+        statusText.textContent = "Offline/Demo Cache Active";
+      }
+    }
+
+    async function saveBookingRecord(booking) {
+      state.bookings.push(booking);
+      localStorage.setItem(STORAGE_KEYS.BOOKINGS, JSON.stringify(state.bookings));
+      if (RESORT_CONFIG.googleScriptUrl) {
+        try {
+          await fetch(RESORT_CONFIG.googleScriptUrl, {
+            method: "POST", mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ action: "addBooking", payload: booking })
+          });
+        } catch (err) { console.error(err); }
+      }
+    }
+
+    function getDateStatus(dateStr) {
+      const dayBookings = state.bookings.filter((b) => b.date === dateStr && b.status !== "Cancelled");
+      const hasDay = dayBookings.some((b) => b.shift === "day");
+      const hasNight = dayBookings.some((b) => b.shift === "night");
+      const has22 = dayBookings.some((b) => b.shift === "overnight22");
+      if (has22 || (hasDay && hasNight)) return { code: "full", label: "Full", hasDay: true, hasNight: true, has22: true };
+      if (hasDay) return { code: "day", label: "Day Taken", hasDay: true, hasNight: false, has22: true };
+      if (hasNight) return { code: "night", label: "Night Taken", hasDay: false, hasNight: true, has22: true };
+      return { code: "available", label: "Open", hasDay: false, hasNight: false, has22: false };
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendar-days-grid");
+      const title = document.getElementById("calendar-month-year");
+      const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+      title.textContent = `${monthNames[state.currentMonth]} ${state.currentYear}`;
+
+      const firstDay = new Date(state.currentYear, state.currentMonth, 1).getDay();
+      const daysInMonth = new Date(state.currentYear, state.currentMonth + 1, 0).getDate();
+      const todayStr = new Date().toISOString().split("T")[0];
+
+      let html = "";
+      for (let i = 0; i < firstDay; i++) html += `<div class="cal-day empty"></div>`;
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateStr = `${state.currentYear}-${String(state.currentMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const isPast = dateStr < todayStr;
+        const status = getDateStatus(dateStr);
+        const isSelected = state.selectedDate === dateStr;
+        let statusClass = status.code === "day" ? "status-day" : status.code === "night" ? "status-night" : status.code === "full" ? "status-full" : "";
+
+        html += `
+          <div class="cal-day ${isPast ? "past" : statusClass} ${isSelected ? "selected" : ""}"
+               ${isPast || status.code === "full" ? "" : `onclick="selectCalendarDate('${dateStr}')"`}>
+            <span>${day}</span>
+            <small>${isPast ? "Past" : status.label}</small>
+          </div>`;
+      }
+      grid.innerHTML = html;
+    }
+
+    window.selectCalendarDate = function (dateStr) {
+      state.selectedDate = dateStr;
+      document.getElementById("booking-date").value = dateStr;
+      updateShiftAvailabilityForDate(dateStr);
+      renderCalendar();
+      recalculatePrice();
+    };
+
+    function updateShiftAvailabilityForDate(dateStr) {
+      const select = document.getElementById("shift-select");
+      const hint = document.getElementById("shift-availability-hint");
+      const status = getDateStatus(dateStr);
+
+      select.querySelector('option[value="day"]').disabled = status.hasDay;
+      select.querySelector('option[value="night"]').disabled = status.hasNight;
+      select.querySelector('option[value="overnight22"]').disabled = status.has22;
+
+      if (status.code === "full") hint.textContent = "⚠️ This date is fully booked. Please choose another date.";
+      else if (status.code === "day") { hint.textContent = "ℹ️ Day Shift is booked. Night Shift is still open!"; select.value = "night"; }
+      else if (status.code === "night") { hint.textContent = "ℹ️ Night Shift is booked. Day Shift is still open!"; select.value = "day"; }
+      else hint.textContent = "✓ All shifts (Day, Night, and 22-Hour Overnight) are available on this date.";
+    }
+
+    function recalculatePrice() {
+      const shift = RESORT_CONFIG.shifts[document.getElementById("shift-select").value];
+      if (!shift) return;
+      const isDP = document.getElementById("payment-type").value === "50% DP";
+      const dueNow = isDP ? shift.rate * RESORT_CONFIG.downpaymentPercentage : shift.rate;
+      const dpPct = Math.round(RESORT_CONFIG.downpaymentPercentage * 100);
+
+      document.getElementById("calc-total").textContent = formatPHP(shift.rate);
+      document.getElementById("calc-due-label").textContent = isDP ? `Amount Due Now (${dpPct}% DP):` : "Amount Due Now (100% Full):";
+      document.getElementById("calc-due-now").textContent = formatPHP(dueNow);
+      document.getElementById("calc-balance").textContent = formatPHP(shift.rate - dueNow);
+    }
+
+    function renderRatesAndDropdown() {
+      const dpPct = Math.round(RESORT_CONFIG.downpaymentPercentage * 100);
+      document.getElementById("dp-percent-label").textContent = `${dpPct}%`;
+      document.getElementById("opt-dp").textContent = `${dpPct}% Downpayment`;
+
+      document.getElementById("rates-cards-container").innerHTML = Object.values(RESORT_CONFIG.shifts).map((s) => {
+        const isFeatured = s.id === "overnight22";
+        return `
+          <div class="col-md-4">
+            <div class="card h-100 rounded-4 shadow-sm ${isFeatured ? "border-2 border-success" : "border-0"} p-4 d-flex flex-column justify-content-between">
+              <div>
+                <span class="badge bg-success-subtle text-teal mb-2">${s.badge}</span>
+                <h5 class="fw-bold">${s.name}</h5>
+                <div class="display-6 fw-bolder text-teal my-2">${formatPHP(s.rate)}</div>
+                <ul class="list-unstyled small text-muted my-3">
+                  <li class="py-1 border-bottom"><strong>Time:</strong> ${s.time}</li>
+                  <li class="py-1 border-bottom"><strong>Duration:</strong> ${s.duration}</li>
+                  <li class="py-1 border-bottom"><strong>${dpPct}% Downpayment:</strong> ${formatPHP(s.rate * RESORT_CONFIG.downpaymentPercentage)}</li>
+                  <li class="py-1"><strong>Inclusions:</strong> 100% Private Resort Access</li>
+                </ul>
+              </div>
+              <a href="#booking" class="btn ${isFeatured ? "btn-teal" : "btn-outline-teal"} w-100" onclick="document.getElementById('shift-select').value='${s.id}'; recalculatePrice();">
+                Select ${s.name}
+              </a>
+            </div>
+          </div>`;
+      }).join("");
+
+      document.getElementById("shift-select").innerHTML = Object.values(RESORT_CONFIG.shifts)
+        .map((s) => `<option value="${s.id}">${s.name} (${s.time}) — ${formatPHP(s.rate)}</option>`).join("");
+    }
+
+    function renderReviews() {
+      const container = document.getElementById("reviews-container");
+      container.innerHTML = state.feedback.slice(0, 6).map((item) => `
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm rounded-4 p-4">
+            <div class="text-warning fs-5 mb-2">${"★".repeat(item.overall || 5)}${"☆".repeat(5 - (item.overall || 5))}</div>
+            <p class="small mb-3">"${item.comments || "Wonderful private resort experience!"}"</p>
+            <div class="d-flex justify-content-between small text-muted mt-auto">
+              <strong>${item.name || "Verified Guest"}</strong>
+              <span>${item.date || "Recent Stay"}</span>
+            </div>
+          </div>
+        </div>`).join("");
+    }
+
+    window.selectPaymentChannel = function (channelId) {
+      state.selectedChannel = channelId;
+      const ch = RESORT_CONFIG.paymentChannels[channelId];
+      if (!ch) return;
+
+      document.querySelectorAll(".channel-tab-btn").forEach((btn) => {
+        const active = btn.dataset.channel === channelId;
+        btn.style.borderColor = active ? ch.color : "#dee2e6";
+        btn.style.backgroundColor = active ? ch.bgLight : "#ffffff";
+        btn.style.color = active ? ch.color : "#0f172a";
+      });
+
+      const panel = document.getElementById("channel-panel");
+      panel.style.borderColor = ch.color;
+      panel.style.backgroundColor = ch.bgLight;
+      document.getElementById("channel-title").textContent = ch.name;
+      document.getElementById("channel-title").style.color = ch.color;
+      document.getElementById("channel-instructions").textContent = ch.instructions;
+      document.getElementById("channel-acc-name").textContent = ch.accountName;
+      document.getElementById("channel-acc-num").textContent = ch.accountNumber;
+      document.getElementById("mock-qr-box").style.color = ch.color;
+
+      const openAppBtn = document.getElementById("open-app-sim-btn");
+      openAppBtn.textContent = `↗ ${ch.deepLinkLabel}`;
+      openAppBtn.onclick = () => {
+        document.getElementById("redirect-feedback").classList.remove("d-none");
+        const refInput = document.getElementById("payment-ref-input");
+        if (!refInput.value) refInput.value = "REF" + Math.floor(100000000 + Math.random() * 900000000);
+      };
+
+      document.getElementById("copy-acc-btn").onclick = () => {
+        navigator.clipboard?.writeText(ch.accountNumber);
+        document.getElementById("copy-acc-btn").textContent = "Copied!";
+        setTimeout(() => (document.getElementById("copy-acc-btn").textContent = "Copy"), 1500);
+      };
+    };
+
+    async function finalizeBooking(isDemo) {
+      const b = state.pendingBooking;
+      if (!b) return;
+      let channelName = "Onsite Cash";
+      let statusLabel = b.paymentType === "50% DP" ? "50% DP" : "Paid";
+
+      if (b.paymentMethod === "Online") {
+        const ch = RESORT_CONFIG.paymentChannels[state.selectedChannel];
+        const refInput = document.getElementById("payment-ref-input");
+        if (isDemo && !refInput.value.trim()) refInput.value = "DEMO-" + Math.floor(10000000 + Math.random() * 90000000);
+        if (!refInput.value.trim()) {
+          alert("Please enter your Reference Number or click 'Simulate Successful Payment'.");
+          return;
+        }
+        channelName = `${ch.name} (Ref: ${refInput.value.trim()})`;
+      } else {
+        statusLabel = "Reserved (Onsite)";
+      }
+
+      const finalRecord = {
+        bookingId: b.bookingId, date: b.date, shift: b.shift,
+        guestName: b.guestName, contactNumber: b.contactNumber,
+        totalAmount: b.totalAmount, amountPaid: b.paymentMethod === "Online" ? b.amountPaid : 0,
+        balanceDue: b.paymentMethod === "Online" ? b.balanceDue : b.totalAmount,
+        paymentChannel: channelName, status: statusLabel
+      };
+
+      await saveBookingRecord(finalRecord);
+
+      const msgPayload = [
+        `🌴 NEW VILLA CLAIRE RESERVATION (${finalRecord.bookingId})`,
+        `📅 Date: ${finalRecord.date}`,
+        `⏰ Shift: ${b.shiftName}`,
+        `👤 Guest: ${finalRecord.guestName}`,
+        `📞 Contact: ${finalRecord.contactNumber}`,
+        `💳 Channel: ${finalRecord.paymentChannel}`,
+        `✅ Amount Paid: ${formatPHP(finalRecord.amountPaid)}`,
+        `💰 Balance Due Onsite: ${formatPHP(finalRecord.balanceDue)}`,
+        `📌 Status: ${finalRecord.status}`
+      ].join("\n");
+
+      document.getElementById("conf-booking-id").textContent = finalRecord.bookingId;
+      document.getElementById("messenger-payload-text").textContent = msgPayload;
+      document.getElementById("send-messenger-btn").href = `https://m.me/${RESORT_CONFIG.messengerPageUsername}?text=${encodeURIComponent(msgPayload)}`;
+
+      document.getElementById("modal-step-checkout").classList.add("d-none");
+      document.getElementById("modal-step-success").classList.remove("d-none");
+
+      renderCalendar();
+      updateShiftAvailabilityForDate(finalRecord.date);
+      document.getElementById("toast-message").textContent = `Alert dispatched for ${finalRecord.guestName} (${finalRecord.date})`;
+      new bootstrap.Toast(document.getElementById("messengerToast")).show();
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      bsPaymentModal = new bootstrap.Modal(document.getElementById("paymentModal"));
+      applyConfigLinks();
+      await syncDatabase();
+      renderRatesAndDropdown();
+
+      const tomorrow = new Date();
+      tomorrow.setDate(tomorrow.getDate() + 1);
+      const tomorrowStr = tomorrow.toISOString().split("T")[0];
+      const dateInput = document.getElementById("booking-date");
+      dateInput.min = new Date().toISOString().split("T")[0];
+      dateInput.value = tomorrowStr;
+      state.selectedDate = tomorrowStr;
+
+      document.getElementById("prev-month-btn").onclick = () => {
+        if (--state.currentMonth < 0) { state.currentMonth = 11; state.currentYear--; }
+        renderCalendar();
+      };
+      document.getElementById("next-month-btn").onclick = () => {
+        if (++state.currentMonth > 11) { state.currentMonth = 0; state.currentYear++; }
+        renderCalendar();
+      };
+      dateInput.onchange = (e) => {
+        state.selectedDate = e.target.value;
+        updateShiftAvailabilityForDate(state.selectedDate);
+        renderCalendar();
+        recalculatePrice();
+      };
+      document.getElementById("shift-select").onchange = recalculatePrice;
+      document.getElementById("payment-type").onchange = recalculatePrice;
+
+      document.getElementById("booking-form").onsubmit = (e) => {
+        e.preventDefault();
+        const dateStr = dateInput.value;
+        const status = getDateStatus(dateStr);
+        const shiftId = document.getElementById("shift-select").value;
+        if (status.code === "full" || (shiftId === "day" && status.hasDay) || (shiftId === "night" && status.hasNight) || (shiftId === "overnight22" && status.has22)) {
+          alert("Sorry, that shift is already booked on the selected date.");
+          return;
+        }
+        const shift = RESORT_CONFIG.shifts[shiftId];
+        const paymentMethod = document.getElementById("payment-method").value;
+        const paymentType = document.getElementById("payment-type").value;
+        const amountPaid = paymentType === "50% DP" ? shift.rate * RESORT_CONFIG.downpaymentPercentage : shift.rate;
+
+        state.pendingBooking = {
+          bookingId: "VC-" + Math.floor(1000 + Math.random() * 9000),
+          date: dateStr, shift: shiftId, shiftName: shift.name,
+          guestName: document.getElementById("guest-name").value.trim(),
+          contactNumber: document.getElementById("guest-phone").value.trim(),
+          totalAmount: shift.rate, amountPaid, balanceDue: shift.rate - amountPaid,
+          paymentMethod, paymentType
+        };
+
+        document.getElementById("modal-guest-name").textContent = `${state.pendingBooking.guestName} (${state.pendingBooking.contactNumber})`;
+        document.getElementById("modal-booking-details").textContent = `${dateStr} • ${shift.name} (${shift.time})`;
+        document.getElementById("modal-total-rate").textContent = formatPHP(shift.rate);
+        document.getElementById("modal-due-now").textContent = formatPHP(amountPaid);
+        document.getElementById("modal-balance-due").textContent = formatPHP(shift.rate - amountPaid);
+
+        document.getElementById("modal-step-checkout").classList.remove("d-none");
+        document.getElementById("modal-step-success").classList.add("d-none");
+        document.getElementById("payment-ref-input").value = "";
+        document.getElementById("redirect-feedback").classList.add("d-none");
+
+        if (paymentMethod === "Online") {
+          document.getElementById("online-channels-wrapper").classList.remove("d-none");
+          document.getElementById("onsite-checkout-wrapper").classList.add("d-none");
+          document.getElementById("channel-tabs").innerHTML = Object.values(RESORT_CONFIG.paymentChannels).map((ch) => `
+            <div class="col-6 col-sm-3">
+              <button type="button" class="btn w-100 fw-bold small border-2 channel-tab-btn" data-channel="${ch.id}" onclick="selectPaymentChannel('${ch.id}')">
+                ${ch.name}
+              </button>
+            </div>`).join("");
+          selectPaymentChannel("gcash");
+        } else {
+          document.getElementById("online-channels-wrapper").classList.add("d-none");
+          document.getElementById("onsite-checkout-wrapper").classList.remove("d-none");
+        }
+        bsPaymentModal.show();
+      };
+
+      document.getElementById("confirm-payment-btn").onclick = () => finalizeBooking(false);
+      document.getElementById("simulate-payment-btn").onclick = () => finalizeBooking(true);
+      document.getElementById("confirm-onsite-btn").onclick = () => finalizeBooking(false);
+
+      renderCalendar();
+      updateShiftAvailabilityForDate(state.selectedDate);
+      recalculatePrice();
+      renderReviews();
+    });
+  </script>
+</body>
+</html>
