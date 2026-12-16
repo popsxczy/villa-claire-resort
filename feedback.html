@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Guest Feedback | Villa Claire Private Resort</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="feedback-body">
+  <main class="feedback-wrapper">
+    <div class="feedback-card">
+      <div class="feedback-header">
+        <a href="index.html" class="back-link">← Back to Villa Claire</a>
+        <div class="brand-badge">🌴 Villa Claire • San Pedro, Laguna</div>
+        <h1>How Was Your Stay?</h1>
+        <p>Thank you for celebrating with us! Tap the stars below to rate your experience.</p>
+      </div>
+
+      <form id="feedback-form">
+        <div class="rating-group" data-category="cleanliness">
+          <label>Cleanliness (Rooms, Pool & CRs)</label>
+          <div class="star-row" role="radiogroup" aria-label="Cleanliness Rating">
+            <button type="button" class="star-btn active" data-val="1">★</button>
+            <button type="button" class="star-btn active" data-val="2">★</button>
+            <button type="button" class="star-btn active" data-val="3">★</button>
+            <button type="button" class="star-btn active" data-val="4">★</button>
+            <button type="button" class="star-btn active" data-val="5">★</button>
+          </div>
+          <input type="hidden" id="rate-cleanliness" value="5" />
+        </div>
+
+        <div class="rating-group" data-category="amenities">
+          <label>Pool, Jacuzzi & Amenities</label>
+          <div class="star-row" role="radiogroup" aria-label="Amenities Rating">
+            <button type="button" class="star-btn active" data-val="1">★</button>
+            <button type="button" class="star-btn active" data-val="2">★</button>
+            <button type="button" class="star-btn active" data-val="3">★</button>
+            <button type="button" class="star-btn active" data-val="4">★</button>
+            <button type="button" class="star-btn active" data-val="5">★</button>
+          </div>
+          <input type="hidden" id="rate-amenities" value="5" />
+        </div>
+
+        <div class="rating-group" data-category="caretaker">
+          <label>Caretaker Hospitality & Service</label>
+          <div class="star-row" role="radiogroup" aria-label="Caretaker Service Rating">
+            <button type="button" class="star-btn active" data-val="1">★</button>
+            <button type="button" class="star-btn active" data-val="2">★</button>
+            <button type="button" class="star-btn active" data-val="3">★</button>
+            <button type="button" class="star-btn active" data-val="4">★</button>
+            <button type="button" class="star-btn active" data-val="5">★</button>
+          </div>
+          <input type="hidden" id="rate-caretaker" value="5" />
+        </div>
+
+        <div class="rating-group" data-category="overall">
+          <label>Overall Experience</label>
+          <div class="star-row" role="radiogroup" aria-label="Overall Experience Rating">
+            <button type="button" class="star-btn active" data-val="1">★</button>
+            <button type="button" class="star-btn active" data-val="2">★</button>
+            <button type="button" class="star-btn active" data-val="3">★</button>
+            <button type="button" class="star-btn active" data-val="4">★</button>
+            <button type="button" class="star-btn active" data-val="5">★</button>
+          </div>
+          <input type="hidden" id="rate-overall" value="5" />
+        </div>
+
+        <div class="form-group">
+          <label for="fb-name">Your Name (Optional)</label>
+          <input type="text" id="fb-name" placeholder="e.g., Maria Reyes (or leave blank for Anonymous)" />
+        </div>
+
+        <div class="form-group">
+          <label for="fb-comments">Comments or Suggestions</label>
+          <textarea id="fb-comments" rows="3" placeholder="Tell us what you loved most about Villa Claire..."></textarea>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block btn-lg" id="fb-submit-btn">
+          Submit Guest Feedback
+        </button>
+      </form>
+
+      <div id="feedback-thankyou" class="thankyou-box hidden">
+        <div class="success-icon">🌴</div>
+        <h2>Maraming Salamat!</h2>
+        <p>Your feedback has been saved and published to our Guest Reviews board.</p>
+        <a href="index.html#reviews" class="btn btn-primary btn-block mt-1">View Reviews on Main Page</a>
+      </div>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
