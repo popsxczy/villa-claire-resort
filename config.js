@@ -10,7 +10,7 @@ const RESORT_CONFIG = {
   tagline: "Your Private Tropical Escape in San Pedro, Laguna",
 
   // Google Apps Script Web App URL (Leave blank "" for immediate Demo Mode via localStorage)
-  googleScriptUrl: "",
+  googleScriptUrl: "https://script.google.com/macros/s/AKfycbxJTZ0fhOm7QQPgl3GP-QTfItSitMB2BFIW3STQ0CtanJMWFzl5IKdh8jA2sEWeFm0csQ/exec",
 
   // Testing Mode: Owner's personal Facebook Messenger & mobile number
   // For public launch, change messengerPageUsername to "villaClareResort000"
